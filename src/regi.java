@@ -1,0 +1,169 @@
+// Roll NO : 81
+// Name : UTKARSH PATEL
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.*;
+
+public class regi implements ActionListener {
+
+    JFrame frame = new JFrame("Appointment Schedule");
+    JPanel borderpane = new JPanel();
+    JLabel btext = new JLabel();
+    JLabel name = new JLabel();
+    JLabel Department = new JLabel();
+    JLabel VisitDate = new JLabel();
+    JLabel VisitTime = new JLabel();
+    JLabel Room_No = new JLabel();
+    JTextField PName = new JTextField();
+    JTextField Dept = new JTextField();
+    JTextField VD = new JTextField();
+    JTextField VT = new JTextField();
+    JTextField RN = new JTextField();
+    JButton Schedule = new JButton();
+    JButton Reset = new JButton();
+
+    regi(){
+
+
+        borderpane.setBackground(new Color(24,90,170));
+        borderpane.setBounds(0,0,2000,50);
+        borderpane.setLayout(new BorderLayout());
+
+
+
+        btext.setText("Appointment Schedule");
+        btext.setHorizontalAlignment(JLabel.CENTER);
+        btext.setVerticalAlignment(JLabel.CENTER);
+        btext.setForeground(Color.WHITE);
+
+
+        name.setText("Patient Name: ");
+        name.setBounds(10,55,100,50);
+
+
+        Department.setText("Department: ");
+        Department.setBounds(10,100,100,50);
+
+
+        VisitDate.setText("VisitDate: ");
+        VisitDate.setBounds(10,150,100,50);
+
+
+        VisitTime.setText("VisitTime: ");
+        VisitTime.setBounds(10,200,100,50);
+
+
+        Room_No.setText("Room_No: ");
+        Room_No.setBounds(10,250,100,50);
+
+
+//        PName.setPreferredSize(new Dimension(150,10));
+        PName.setText("Patient_Name");
+        PName.setBounds(120,65,150,30);
+        PName.setFont(new Font("consolas",Font.PLAIN,15));
+
+
+        Dept.setText("Department_Name");
+        Dept.setBounds(120,110,150,30);
+
+
+        VD.setText("Visit_Date");
+        VD.setBounds(120,160,150,30);
+
+
+        VT.setText("Visit_Time");
+        VT.setBounds(120,210,150,30);
+
+
+        RN.setText("Room_No");
+        RN.setBounds(120,260,150,30);
+
+
+        Schedule.setText("Schedule");
+        Schedule.setBounds(10,350,150,30);
+        Schedule.setFocusable(false);
+        Schedule.addActionListener(this);
+
+
+        Reset.setText("Reset");
+        Reset.setBounds(200,350,150,30);
+        Reset.setFocusable(false);
+        Reset.addActionListener(this);
+
+
+
+
+
+        frame.setSize(500,500);
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        frame.setResizable(true);
+        frame.setLayout(null);
+        frame.setBackground(new Color(173,216,236));
+
+        frame.add(borderpane);
+        borderpane.add(btext);
+        frame.add(name);
+        frame.add(Department);
+        frame.add(VisitDate);
+        frame.add(VisitTime);
+        frame.add(Room_No);
+        frame.add(PName);
+        frame.add(Dept);
+        frame.add(VD);
+        frame.add(VT);
+        frame.add(RN);
+        frame.add(Schedule);
+        frame.add(Reset);
+
+        frame.setVisible(true);
+    }
+
+// Roll NO : 81
+// Name : UTKARSH PATEL
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == Schedule) {
+            String url = "jdbc:mysql://localhost:3306/registration";
+
+            try (Connection connection = DriverManager.getConnection(url, "root", "root");
+                 Statement st = connection.createStatement()) {
+
+                String query = String.format(
+                        "INSERT INTO info(patient_name,department,visitdate,visittime,roomno) VALUES('%s', '%s', '%s', '%s', %d)",
+                        PName.getText().trim().replace("'", "''"),
+                        Dept.getText().trim().replace("'", "''"),
+                        VD.getText().trim().replace("'", "''"),
+                        VT.getText().trim().replace("'", "''"),
+                        Integer.parseInt(RN.getText().trim()));
+
+                st.executeUpdate(query);
+                JOptionPane.showMessageDialog(null, "Appointment Scheduled");
+
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(null, "Error: " + ex.getMessage());
+            }
+        }
+
+        if (e.getSource() == Reset) {
+            PName.setText("");
+            Dept.setText("");
+            VD.setText("");
+            VT.setText("");
+            RN.setText("");
+            JOptionPane.showMessageDialog(null, "Appointment Reset");
+        }
+    }
+
+    static void main(String[] args) {
+        new regi();
+    }
+
+
+}
+
+// Roll NO : 81
+// Name : UTKARSH PATEL
